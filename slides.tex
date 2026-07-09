@@ -1,0 +1,386 @@
+% !TEX program = xelatex
+\documentclass[aspectratio=169]{beamer}
+
+%===========================================================
+% 1. 加载基础主题
+%===========================================================
+\usetheme{Madrid}                   % 演示主题
+\usecolortheme{default}             % 颜色主题
+\useinnertheme{circles}             % 内部主题
+\useoutertheme{infolines}           % 外部主题
+
+
+%===========================================================
+% 2. WHU风格颜色定义
+%===========================================================
+% 2.1 标准色
+\definecolor{whuBlue}{RGB}{0, 37, 84}        % 珞珈蓝
+\definecolor{whuGreen}{RGB}{17, 87, 64}      % 珞珈绿
+
+% 2.2 辅助色
+\definecolor{whuPink}{RGB}{248, 163, 188}    % 珞樱粉
+\definecolor{whuLakeBlue}{RGB}{65, 182, 230} % 东湖蓝
+\definecolor{whuGold}{RGB}{255, 163, 0}      % 秋桂黄
+\definecolor{whuPurple}{RGB}{51, 5, 141}     % 春藤紫
+\definecolor{whuTileGreen}{RGB}{0, 121, 124} % 黄瓦绿
+\definecolor{whuRed}{RGB}{225, 8, 0}         % 霜叶红
+\definecolor{whuGray}{RGB}{193, 198, 200}    % 晨雾灰
+\definecolor{whuFlagRed}{RGB}{222, 41, 16}   % 校旗红
+
+
+%===========================================================
+% 3. 武大风格页面元素颜色强制定义 (校徽蓝绿配色)
+%===========================================================
+% 3.1 全局基础色（回退安全网）
+\setbeamercolor*{normal text}{fg=black!90, bg=white} 
+\setbeamercolor*{background canvas}{bg=white}      
+\setbeamercolor*{structure}{fg=whuBlue}            
+
+% 3.2 标题页（Title Page）
+\setbeamercolor*{title}{fg=white, bg=whuGreen}          
+\setbeamercolor*{subtitle}{fg=white!85, bg=whuGreen}
+
+% 3.3 每页帧标题（Frame Title）
+\setbeamercolor*{frametitle}{fg=whuGreen, bg=whuGray!30}
+\setbeamercolor*{framesubtitle}{fg=whuGreen, bg=whuGray!25} 
+
+% 3.4 页眉与页脚（Infolines / 导航条）
+\setbeamercolor*{author in head/foot}{fg=white, bg=whuBlue}                
+\setbeamercolor*{title in head/foot}{fg=white, bg=whuBlue!90}          
+\setbeamercolor*{date in head/foot}{fg=white, bg=whuBlue!80}      
+
+% 3.5 目录（Table of Contents）
+\setbeamercolor*{section in toc}{fg=whuBlue}
+\setbeamercolor*{section in toc shaded}{fg=whuGray}
+\setbeamercolor*{subsection in toc}{fg=whuBlue!80}
+\setbeamercolor*{subsection in toc shaded}{fg=whuGray!70}
+
+% 3.6 列表与强调（Itemize / Enumerate / Alert）
+\setbeamercolor*{itemize item}{fg=whuGreen}
+\setbeamercolor*{itemize subitem}{fg=whuGreen!80}
+\setbeamercolor*{itemize subsubitem}{fg=whuGray}
+\setbeamercolor*{enumerate item}{fg=whuBlue}
+\setbeamercolor*{enumerate subitem}{fg=whuBlue!80}
+\setbeamercolor*{enumerate subsubitem}{fg=whuGray}
+\setbeamercolor*{description item}{fg=whuBlue}
+\setbeamercolor*{description subitem}{fg=whuBlue!80}
+\setbeamercolor*{description subsubitem}{fg=whuGray}
+\setbeamercolor*{alerted text}{fg=whuRed}
+
+% 3.7 定理/区块环境（学术汇报常用）
+\setbeamercolor*{block title}{fg=white, bg=whuGreen}
+\setbeamercolor*{block body}{fg=black, bg=whuGreen!5}
+\setbeamercolor*{block title alerted}{fg=white, bg=whuFlagRed}
+\setbeamercolor*{block body alerted}{fg=black, bg=whuFlagRed!5}
+\setbeamercolor*{block title example}{fg=white, bg=whuBlue}
+\setbeamercolor*{block body example}{fg=black, bg=whuBlue!5}
+
+% 3.8 参考文献与脚注（Bibliography & Footnotes）
+\setbeamercolor*{bibliography entry author}{fg=black!80}
+\setbeamercolor*{bibliography entry title}{fg=black!70}
+\setbeamercolor*{footnote}{fg=black!70}
+\setbeamercolor*{footnote mark}{fg=whuRed}
+
+% 3.9 图表标题颜色
+\setbeamercolor*{caption}{fg=whuBlue!70}
+\setbeamercolor*{caption name}{fg=whuBlue}
+
+
+%===========================================================
+% 4. 字体引擎和中英文字体设置
+%===========================================================
+\usepackage{fontspec,unicode-math,xeCJK}
+% 4.1 英文字体设置
+% 4.1.1 无衬线 (正文/标题)
+\IfFontExistsTF{Segoe UI}                                    
+  {\setsansfont{Segoe UI}[Ligatures=TeX]}                     % Windows
+  {\IfFontExistsTF{Helvetica}
+    {\setsansfont{Helvetica}[Ligatures=TeX]}                  % macOS
+    {\IfFontExistsTF{DejaVu Sans}
+      {\setsansfont{DejaVu Sans}[Ligatures=TeX]}              % Linux
+      {\setsansfont{Latin Modern Sans}[Ligatures=TeX]}        % 最后回退
+    }
+  }
+% 4.1.2 等宽 (代码)
+\IfFontExistsTF{Consolas}                                     
+  {\setmonofont{Consolas}[Scale=0.9, Ligatures=TeX]}          % Windows
+  {\IfFontExistsTF{Menlo}
+    {\setmonofont{Menlo}[Scale=0.9, Ligatures=TeX]}           % macOS
+    {\IfFontExistsTF{DejaVu Sans Mono}
+      {\setmonofont{DejaVu Sans Mono}[Scale=0.9, Ligatures=TeX]} % Linux
+      {\setmonofont{Latin Modern Mono}[Scale=0.9, Ligatures=TeX]}
+    }
+  }
+% 4.1.3 衬线 (备用)
+\IfFontExistsTF{Times New Roman}                               
+  {\setmainfont{Times New Roman}[Ligatures=TeX]}
+  {\IfFontExistsTF{Times}
+    {\setmainfont{Times}[Ligatures=TeX]}
+    {\IfFontExistsTF{Liberation Serif}
+      {\setmainfont{Liberation Serif}[Ligatures=TeX]}
+      {\setmainfont{Latin Modern Roman}[Ligatures=TeX]}
+    }
+  }
+\renewcommand{\familydefault}{\sfdefault}  % Beamer 默认无衬线
+
+% 4.2 中文字体设置
+% 4.2.1 无衬线中文 (正文/标题)
+\IfFontExistsTF{Microsoft YaHei}                                 
+  {\setCJKsansfont{Microsoft YaHei}[
+    BoldFont       = {Microsoft YaHei Bold},
+    ItalicFont     = {Microsoft YaHei},
+    BoldItalicFont = {Microsoft YaHei Bold}]}                    % Windows
+  {\IfFontExistsTF{PingFang SC}
+    {\setCJKsansfont{PingFang SC}[
+      BoldFont       = {PingFang SC Semibold},
+      ItalicFont     = {PingFang SC},
+      BoldItalicFont = {PingFang SC Semibold}]}                  % macOS
+    {\IfFontExistsTF{Noto Sans CJK SC}
+      {\setCJKsansfont{Noto Sans CJK SC}[
+        BoldFont       = {Noto Sans CJK SC Bold},
+        ItalicFont     = {Noto Sans CJK SC},
+        BoldItalicFont = {Noto Sans CJK SC Bold}]}               % Linux
+      {\setCJKsansfont{FandolHei}[
+        BoldFont       = {FandolHei},
+        ItalicFont     = {FandolHei},
+        BoldItalicFont = {FandolHei}]}                           % TeX Live 回退
+    }
+  }
+% 4.2.2 衬线中文 (备用)
+\IfFontExistsTF{SimSun}
+  {\setCJKmainfont{SimSun}[BoldFont={SimHei}]}                  % Windows
+  {\IfFontExistsTF{STSong}
+    {\setCJKmainfont{STSong}[BoldFont={STSong Bold}]}           % macOS
+    {\IfFontExistsTF{Noto Serif CJK SC}
+      {\setCJKmainfont{Noto Serif CJK SC}[
+        BoldFont={Noto Serif CJK SC Bold}]}                    % Linux
+      {\setCJKmainfont{FandolSong}[BoldFont={FandolSong-Bold}]} % 回退
+    }
+  }
+% 4.2.3 等宽中文 (代码环境，均为比例宽度)
+\IfFontExistsTF{Microsoft YaHei}
+  {\setCJKmonofont{Microsoft YaHei}[BoldFont={Microsoft YaHei Bold}]}
+  {\IfFontExistsTF{PingFang SC}
+    {\setCJKmonofont{PingFang SC}[BoldFont={PingFang SC Semibold}]}
+    {\IfFontExistsTF{Noto Sans CJK SC}
+      {\setCJKmonofont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]}
+      {\setCJKmonofont{FandolHei}[BoldFont={FandolHei}]}
+    }
+  }
+
+% 4.3 数学字体设置
+\setmathfont{Latin Modern Math}[Scale=MatchLowercase]
+\usefonttheme{professionalfonts}
+
+% 4.4 中文排版微调
+\xeCJKsetup{PunctStyle=kaiming}
+\xeCJKsetup{CheckSingle=true}
+
+% 4.5 Beamer 语义字体层级
+% ---------- 4.5 Beamer 语义字体层级（协调版，注释对齐）----------
+\setbeamerfont{title}{family=\sffamily, size=\Large, series=\bfseries}                    % 封面大标题：醒目加粗
+\setbeamerfont{subtitle}{family=\sffamily, size=\large, series=\normalfont}               % 副标题：稍小不加粗
+\setbeamerfont{author}{family=\sffamily, size=\normalsize, series=\normalfont}            % 作者：正常大小
+\setbeamerfont{institute}{family=\sffamily, size=\small, series=\normalfont}              % 单位：略小
+\setbeamerfont{date}{family=\sffamily, size=\small, series=\normalfont}                   % 日期：略小
+\setbeamerfont{frametitle}{family=\sffamily, size=\large, series=\bfseries}               % 帧标题：适中加粗
+\setbeamerfont{framesubtitle}{family=\sffamily, size=\normalsize, series=\normalfont}     % 帧副标题：正常常规
+\setbeamerfont{normal text}{family=\sffamily, size=\normalsize}                           % 正文：标准大小
+\setbeamerfont{itemize/enumerate body}{family=\sffamily, size=\normalsize}                % 列表项正文
+\setbeamerfont{itemize/enumerate subbody}{family=\sffamily, size=\small}                  % 次级列表项
+\setbeamerfont{block title}{family=\sffamily, size=\normalsize, series=\bfseries}         % 块标题：正常加粗
+\setbeamerfont{block body}{family=\sffamily, size=\normalsize}                            % 块正文：正常大小
+\setbeamerfont{block title alerted}{family=\sffamily, size=\normalsize, series=\bfseries} % 警告块标题
+\setbeamerfont{block body alerted}{family=\sffamily, size=\normalsize}                    % 警告块正文
+\setbeamerfont{block title example}{family=\sffamily, size=\normalsize, series=\bfseries} % 示例块标题
+\setbeamerfont{block body example}{family=\sffamily, size=\normalsize}                    % 示例块正文
+\setbeamerfont{theorem title}{family=\sffamily, size=\normalsize, series=\bfseries}       % 定理标题
+\setbeamerfont{theorem body}{family=\sffamily, size=\normalsize}                          % 定理正文
+\setbeamerfont{headline}{family=\sffamily, size=\tiny}                                    % 页眉：极细
+\setbeamerfont{footline}{family=\sffamily, size=\tiny}                                    % 页脚：极细
+\setbeamerfont{page number in head/foot}{family=\sffamily, size=\tiny}                    % 页码
+\setbeamerfont{section in head/foot}{family=\sffamily, size=\tiny, series=\bfseries}      % 页眉节标题：极细加粗
+\setbeamerfont{subsection in head/foot}{family=\sffamily, size=\tiny, series=\normalfont} % 页眉子节标题：极细常规
+\setbeamerfont{date in head/foot}{family=\sffamily, size=\tiny}                           % 页脚日期
+\setbeamerfont{section in toc}{family=\sffamily, size=\normalsize, series=\bfseries}      % 目录节标题
+\setbeamerfont{subsection in toc}{family=\sffamily, size=\small, series=\normalfont}      % 目录子节标题
+\setbeamerfont{alerted text}{family=\sffamily, series=\bfseries}                          % 强调文字：仅加粗
+\setbeamerfont{example text}{family=\sffamily, shape=\itshape}                            % 示例文字：斜体
+\setbeamerfont{footnote}{family=\sffamily, size=\tiny}                                    % 脚注文字
+\setbeamerfont{footnote mark}{family=\sffamily, size=\tiny}                               % 脚注编号
+\setbeamerfont{caption}{family=\sffamily, size=\small}                                    % 图表标题
+\setbeamerfont{caption name}{family=\sffamily, size=\small, series=\bfseries}             % 图表标签（加粗）
+\setbeamerfont{bibliography entry author}{family=\sffamily, size=\scriptsize}             % 参考文献作者
+\setbeamerfont{bibliography entry title}{family=\sffamily, size=\scriptsize}              % 参考文献标题
+\setbeamerfont{bibliography entry location}{family=\sffamily, size=\tiny}                 % 参考文献来源
+\setbeamerfont{bibliography entry note}{family=\sffamily, size=\tiny}                     % 参考文献注释
+
+
+%===========================================================
+% 4. 其他设置
+%===========================================================
+\usepackage{tikz, graphicx}
+\setbeamertemplate{navigation symbols}{}   % 去掉右下角的导航按钮
+% 4.1 自定义页眉进度条
+\setbeamertemplate{headline}{%
+\ifnum\insertframenumber>1 % 标题页不显示进度条
+  \leavevmode%
+  \hbox{%
+    % 左侧颜色（宽度 = 总宽度 × 当前页号/总页数）
+    \color{whuTileGreen}%
+    \rule{\dimexpr \paperwidth * \insertframenumber / \inserttotalframenumber \relax}{2.5pt}%
+    % 右侧颜色（宽度 = 剩余宽度）
+    \color{whuBlue!50}%
+    \rule{\dimexpr \paperwidth - \paperwidth * \insertframenumber / \inserttotalframenumber \relax}{2.5pt}%
+  }%
+  % 消除底部多余间距，确保紧贴顶部
+  \vskip0pt%
+\fi%
+}
+% 4.2 tile pge校标
+\titlegraphic{\includegraphics[width=3cm]{logo/emblem/2.png}}
+
+% 4.3 左右下角装饰图（仅在非标题页显示）
+\setbeamertemplate{background}{%
+  \ifnum\insertframenumber>1 % 自动跳过标题页（假设标题页是第一帧）
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[anchor=south west,               % 锚定在左下角
+            xshift=0.01cm,                   % 离左边距 0.01cm
+            yshift=0.30cm,                   % 离底边距 0.30cm
+            opacity=0.6]
+            at (current page.south west)
+            {\includegraphics[width=0.5cm]{logo/shape/2.png}};
+      \pgfmathrandominteger{\rand}{1}{6}
+      \node[anchor=south east,          % 锚定在右下角
+            xshift=-0.01cm,             % 距离右边距 0.01cm
+            yshift=0.30cm,              % 距离底边距 0.30cm
+            opacity=0.8]
+            at (current page.south east)
+            {\includegraphics[width=2cm]{logo/shape/jz\rand.png}};
+    \end{tikzpicture}%
+  \fi%
+}
+\addtobeamertemplate{frametitle}{}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north east,               % 右上角对称装饰图
+          xshift=-0.01cm,                  % 距离右边距 0.01cm
+          yshift=-0.10cm,                  % 下移 0.10cm，避开进度条
+          opacity=0.6]
+          at (current page.north east)
+          {\rotatebox{180}{\includegraphics[width=0.5cm]{logo/shape/2.png}}};
+  \end{tikzpicture}%
+}
+
+
+%===========================================================
+% 5. 示例内容
+%===========================================================
+\title[简单模板演示]{Beamer 武大模板效果预览}
+\subtitle{只展示基本元素}
+% \author{张三}
+% \institute{武汉大学}
+\date{\today}
+
+\begin{document}
+
+% 标题页
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% 目录
+\begin{frame}{内容概览}
+  \tableofcontents
+\end{frame}
+
+\section{列表与强调}
+
+\begin{frame}{列表与强调}
+  \begin{itemize}
+    \item 这是第一层无序列表，前面是绿色圆点。
+    \item 第二项
+    \begin{itemize}
+      \item 子项目，颜色变浅。
+      \item 还可以再嵌套。
+    \end{itemize}
+    \item 注意 \alert{这段文字是红色强调}，非常醒目。
+  \end{itemize}
+
+  \begin{enumerate}
+    \item 有序列表使用蓝色数字。
+    \item 第二项
+    \begin{enumerate}
+      \item 子项目依然蓝色。
+    \end{enumerate}
+  \end{enumerate}
+\end{frame}
+
+\section{区块环境}
+
+\begin{frame}{三种区块}
+  \begin{block}{标准块}
+    绿色标题，浅绿色正文背景。
+  \end{block}
+
+  \begin{alertblock}{警告块}
+    红色标题，浅红色背景，用于提醒。
+  \end{alertblock}
+
+  \begin{exampleblock}{示例块}
+    蓝色标题，浅蓝色背景，用于举例。
+  \end{exampleblock}
+\end{frame}
+
+\section{公式与表格}
+
+\begin{frame}{数学公式}
+  一个行内公式：$E=mc^2$。
+  
+  带编号的独立公式：
+  \begin{equation}
+    a^2 + b^2 = c^2
+  \end{equation}
+\end{frame}
+
+\begin{frame}{简单表格}
+  \begin{table}
+    \centering
+    \begin{tabular}{lcc}
+      \hline
+      姓名 & 年龄 & 城市 \\
+      \hline
+      张三 & 25 & 武汉 \\
+      李四 & 30 & 北京 \\
+      \hline
+    \end{tabular}
+    \caption{一个基本表格}
+  \end{table}
+\end{frame}
+
+\section{图文与脚注}
+
+\begin{frame}{示意图与脚注}
+  \begin{figure}
+    \centering
+    \begin{tikzpicture}[scale=1.2]
+      \fill[whuBlue!20]  (0,0) rectangle (1.5,1.5);
+      \draw[thick, ->] (1.5,0.75) -- (2.5,0.75);
+      \fill[whuGreen!20] (2.5,0) rectangle (4,1.5);
+      \node at (0.75,0.75) {输入};
+      \node at (3.25,0.75) {输出};
+    \end{tikzpicture}
+    \caption{用TikZ画的简图}
+  \end{figure}
+
+  这里是一个脚注示例\footnote{这是脚注内容，字体很小。}。
+\end{frame}
+
+% 参考文献
+\section*{参考文献}
+\begin{frame}[allowframebreaks]{参考文献}
+  \begin{thebibliography}{1}
+  \bibitem{test} 作者. 测试文献标题. 期刊, 2026.
+  \end{thebibliography}
+\end{frame}
+
+\end{document}
