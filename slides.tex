@@ -149,12 +149,15 @@
 % 4.2.2 衬线中文 (备用)
 \IfFontExistsTF{SimSun}
   {\setCJKmainfont{SimSun}[BoldFont={SimHei}]}                  % Windows
-  {\IfFontExistsTF{STSong}
-    {\setCJKmainfont{STSong}[BoldFont={STSong Bold}]}           % macOS
-    {\IfFontExistsTF{Noto Serif CJK SC}
+  {\IfFontExistsTF{Songti SC}                                   % macOS 
+    {\setCJKmainfont{Songti SC}[
+      BoldFont       = {Songti SC Bold},       
+      ItalicFont     = {Songti SC},
+      BoldItalicFont = {Songti SC Bold}]}
+    {\IfFontExistsTF{Noto Serif CJK SC}                         % Linux
       {\setCJKmainfont{Noto Serif CJK SC}[
-        BoldFont={Noto Serif CJK SC Bold}]}                    % Linux
-      {\setCJKmainfont{FandolSong}[BoldFont={FandolSong-Bold}]} % 回退
+        BoldFont={Noto Serif CJK SC Bold}]}
+      {\setCJKmainfont{FandolSong}[BoldFont={FandolSong-Bold}]} % 最终回退
     }
   }
 % 4.2.3 等宽中文 (代码环境，均为比例宽度)
@@ -169,7 +172,11 @@
   }
 
 % 4.3 数学字体设置
-\setmathfont{Latin Modern Math}[Scale=MatchLowercase]
+\IfFontExistsTF{Latin Modern Math}{
+    \setmathfont{Latin Modern Math}[Scale=MatchLowercase]
+}{
+    \setmathfont{latinmodern-math.otf}[Scale=MatchLowercase]
+}
 \usefonttheme{professionalfonts}
 
 % 4.4 中文排版微调
