@@ -230,19 +230,22 @@
 \setbeamertemplate{navigation symbols}{}   % 去掉右下角的导航按钮
 % 4.1 自定义页眉进度条
 \setbeamertemplate{headline}{%
-\ifnum\insertframenumber>1 % 标题页不显示进度条
-  \leavevmode%
-  \hbox{%
+\leavevmode%
+\hbox to \paperwidth{%
+  \ifnum\insertframenumber>1 % 标题页仅保留占位，不绘制进度条
     % 左侧颜色（宽度 = 总宽度 × 当前页号/总页数）
     \color{whuTileGreen}%
     \rule{\dimexpr \paperwidth * \insertframenumber / \inserttotalframenumber \relax}{2.5pt}%
     % 右侧颜色（宽度 = 剩余宽度）
     \color{whuBlue!50}%
     \rule{\dimexpr \paperwidth - \paperwidth * \insertframenumber / \inserttotalframenumber \relax}{2.5pt}%
-  }%
-  % 消除底部多余间距，确保紧贴顶部
-  \vskip0pt%
-\fi%
+  \else%
+    \color{white}%
+    \rule{\paperwidth}{2.5pt}%
+  \fi%
+}%
+% 消除底部多余间距，确保紧贴顶部
+\vskip0pt%
 }
 % 4.2 tile pge校标
 \titlegraphic{\includegraphics[width=3cm]{logo/emblem/2.png}}
